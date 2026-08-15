@@ -1,11 +1,22 @@
     /* ==========================================================================
        WCAG 2.1 AA Compliant Design Tokens & Color Palette
-       - Primary text (#212529) on White: 16.1:1 (AAA)
-       - Brand Deep Navy (#020C28) on White: 18.2:1 (AAA)
-       - Brand Dark Green (#003D29) on White: 10.8:1 (AAA)
-       - Accessible Pink (#B8266E) on White: 4.8:1 (AA Normal Text)
-       - Cyan Accent (#0F7B8A) on Light BG / White on Cyan (#005C66): >= 4.5:1 (AA)
-       - Dark Navy text (#020C28) on Bright Cyan (#4ADEDE): 11.2:1 (AAA)
+       Ratios recomputed via the standard WCAG relative-luminance formula and
+       cross-checked against axe-core; last verified 2026-08-15.
+       - Primary text (#212529) on White: 15.4:1 (AAA)
+       - Brand Deep Navy (#020C28) on White: 19.3:1 (AAA)
+       - Brand Dark Green (#003D29) on White: 12.4:1 (AAA)
+       - Accessible Pink (#B8266E) on White: 5.9:1 (AA Normal Text)
+       - Dark Navy text (#020C28) on Bright Cyan (#4ADEDE): 11.8:1 (AAA)
+       - Neutral Gray (#5A636B) on White / #F8F9FA / #E9ECEF (its 3 real light-bg
+         uses: .card p, .tab-trigger, .threshold-soon badge): 6.1:1 / 5.8:1 / 5.2:1
+         (AA) — worst case is #E9ECEF at 5.2:1. Darkened from the original
+         #6C757D, which read 3.95–4.45:1 against these same backgrounds (AA fail).
+       - Neutral Gray on Dark (#747D85) on Footer Near-Black (#010614): 4.8:1 (AA)
+         — footer-only variant. #5A636B above is darkened specifically for light
+         backgrounds, which makes it *worse* against a near-black background
+         (3.3:1) than the original token was (4.3:1, itself already a fail). One
+         gray can't satisfy both directions, so .footer-bottom uses this second,
+         lighter value instead of --neutral-gray. See accessibility-audit-report.md.
        ========================================================================== */
     :root {
         --brand-primary: #36069A;
@@ -15,16 +26,17 @@
         --brand-cyan: #4ADEDE;
         --brand-cyan-dark: #0F7B8A;
         --brand-dark-green: #003D29;
-        
+
         --state-susceptible: #ADB5BD;
         --state-vaccinated: #4ADEDE;
         --state-infected: #D90429;
         --state-recovered: #0F8244;
-        
+
         --neutral-white: #FFFFFF;
         --neutral-light: #F8F9FA;
         --neutral-mid-light: #E9ECEF;
-        --neutral-gray: #6C757D;
+        --neutral-gray: #5A636B;
+        --neutral-gray-on-dark: #747D85;
         --neutral-dark: #212529;
         
         --bg-page: var(--neutral-white);
@@ -81,7 +93,7 @@
     }
 
     body {
-        font-family: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         color: var(--text-page);
         background-color: var(--bg-page);
         line-height: 1.6;
@@ -93,7 +105,7 @@
        Fluid Responsive Typography (clamp)
        ========================================================================== */
     h1, h2, h3, h4, h5, h6 {
-        font-family: 'Montserrat', sans-serif;
+        font-family: 'Bricolage Grotesque', sans-serif;
         color: var(--brand-navy);
         line-height: 1.25;
         font-weight: 700;
@@ -441,7 +453,8 @@
 
     .cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 460px));
+        justify-content: center;
         gap: 2rem;
     }
 
@@ -529,6 +542,15 @@
     [data-theme="high-contrast"] .tab-list {
         background: #000000;
         border-bottom: 2px solid #FFFFFF;
+    }
+
+    /* --neutral-gray was darkened for light backgrounds (see token comment
+       above), which would drop the unselected tab to 3.4:1 against this
+       high-contrast tab-list's black background — worse than the 4.5:1 it
+       already fell short of before. Reusing --neutral-gray-on-dark here
+       instead of a third color. */
+    [data-theme="high-contrast"] .tab-trigger {
+        color: var(--neutral-gray-on-dark);
     }
 
     .tab-trigger {
@@ -775,7 +797,15 @@
 
     .card.card-disabled {
         position: relative;
-        opacity: 0.85;
+        background: var(--neutral-light);
+    }
+
+    /* Without this, .card.card-disabled's background would win the cascade
+       tie against [data-theme="high-contrast"] .card (same specificity, but
+       this rule comes later in the file) and wash out the AAA black/white
+       high-contrast pairing on disabled cards. */
+    [data-theme="high-contrast"] .card.card-disabled {
+        background: #000000;
     }
 
     /* Secondary Tab Content */
@@ -932,6 +962,76 @@
     }
 
     /* ==========================================================================
+       FAQ Accordion
+       ========================================================================== */
+    .faq-list {
+        max-width: 800px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .faq-item {
+        background: var(--neutral-white);
+        border: 1px solid var(--neutral-mid-light);
+        border-radius: var(--border-radius-md);
+        overflow: hidden;
+    }
+
+    [data-theme="high-contrast"] .faq-item {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+
+    .faq-question {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        background: transparent;
+        border: none;
+        font: inherit;
+        font-weight: 700;
+        color: var(--brand-navy);
+        text-align: left;
+        cursor: pointer;
+    }
+
+    [data-theme="high-contrast"] .faq-question {
+        color: #FFFFFF;
+    }
+
+    .faq-icon {
+        flex-shrink: 0;
+        color: var(--brand-pink-accessible);
+        transition: transform 0.2s ease;
+    }
+
+    .faq-question[aria-expanded="true"] .faq-icon {
+        transform: rotate(180deg);
+    }
+
+    [data-theme="high-contrast"] .faq-icon {
+        color: #FFFF00;
+    }
+
+    .faq-answer {
+        padding: 0 1.5rem 1.5rem;
+        color: var(--neutral-gray);
+    }
+
+    .faq-answer p {
+        margin-bottom: 0;
+    }
+
+    [data-theme="high-contrast"] .faq-answer {
+        color: #FFFFFF;
+    }
+
+    /* ==========================================================================
        Newsletter & Footer
        ========================================================================== */
     .newsletter-section {
@@ -1013,7 +1113,7 @@
         padding-top: 2rem;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         font-size: 0.85rem;
-        color: var(--neutral-gray);
+        color: var(--neutral-gray-on-dark);
     }
 
     /* Accessibility Utilities */

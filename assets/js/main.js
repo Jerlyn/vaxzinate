@@ -94,6 +94,83 @@
         });
 
         // ==========================================
+        // Notify Me Signup (Formspree)
+        // (only present on the hub page)
+        // ==========================================
+        const notifyForm = document.getElementById('notifyForm');
+        if (notifyForm) {
+            const notifyContent = document.getElementById('notifyContent');
+            const notifyError = document.getElementById('notifyError');
+            const notifySubmitBtn = notifyForm.querySelector('button[type="submit"]');
+
+            notifyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                notifyError.textContent = '';
+                notifyError.classList.add('sr-only');
+
+                notifySubmitBtn.disabled = true;
+                notifySubmitBtn.textContent = 'Sending...';
+
+                fetch(notifyForm.action, {
+                    method: notifyForm.method,
+                    body: new FormData(notifyForm),
+                    headers: { 'Accept': 'application/json' }
+                })
+                .then((response) => {
+                    if (response.ok) {
+                        notifyContent.innerHTML = `
+                            <h2>You're on the list!</h2>
+                            <p>We'll email you the moment a new Discoveries book is ready.</p>
+                        `;
+                    } else {
+                        return response.json().then((data) => {
+                            const message = data && data.errors
+                                ? data.errors.map((err) => err.message).join(', ')
+                                : 'Something went wrong. Please try again.';
+                            throw new Error(message);
+                        });
+                    }
+                })
+                .catch((err) => {
+                    notifyError.textContent = err.message || 'Something went wrong. Please try again.';
+                    notifyError.classList.remove('sr-only');
+                    notifySubmitBtn.disabled = false;
+                    notifySubmitBtn.textContent = 'Notify Me';
+                });
+            });
+        }
+
+        // ==========================================
+        // FAQ Accordion
+        // (only present on the hub page; one item open at a time)
+        // ==========================================
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach((question) => {
+            question.addEventListener('click', () => {
+                const isOpen = question.getAttribute('aria-expanded') === 'true';
+
+                faqQuestions.forEach((q) => {
+                    q.setAttribute('aria-expanded', 'false');
+                    document.getElementById(q.getAttribute('aria-controls')).hidden = true;
+                });
+
+                if (!isOpen) {
+                    question.setAttribute('aria-expanded', 'true');
+                    document.getElementById(question.getAttribute('aria-controls')).hidden = false;
+                }
+            });
+
+            // Buttons already activate on Enter/Space natively; this handler
+            // makes that explicit rather than relying on implicit UA behavior.
+            question.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                    e.preventDefault();
+                    question.click();
+                }
+            });
+        });
+
+        // ==========================================
         // Interactive Immunity Simulator Physics Engine
         // (only present on pages that include the simulator markup)
         // ==========================================

@@ -4,19 +4,67 @@
   There's no build/include step yet, so this file isn't pulled in automatically —
   it's the source of truth to copy from. Every page's <head> should contain an
   identical copy of the block below (between SHARED HEAD START/END), with only
-  the page's own <meta charset>/<viewport>/<title> above it.
+  the page's own <meta charset>/<viewport>/<title> and SEO/social block above it.
 
   Pages one level deep (e.g. books/vaccines/index.html, books/teeth/index.html,
-  books/sleep/index.html) use "../../assets/..." paths instead of "assets/...".
+  books/sleep/index.html, books/eating/index.html) use "../../assets/..." paths
+  instead of "assets/...", EXCEPT the two favicon <link> tags below and every
+  SEO/social meta tag, which intentionally use root-absolute paths ("/favicon.ico"
+  style) or fully-qualified URLs regardless of page depth — see next section.
 
-  The site is now at 4 pages (index.html hub + 3 books). That's past the ~3-page
-  threshold — worth moving to a static site generator (Eleventy or similar) soon
-  so this block lives in one real template instead of being copy-pasted, and so
-  nav/footer links don't have to be updated by hand across every page.
+  Font pairing: Bricolage Grotesque (headings, via the h1-h6 rule in main.css)
+  and DM Sans (body, via the body rule in main.css), loaded through the single
+  Google Fonts <link> below. Previously Montserrat/Lato — if you see either of
+  those names in a page's <head>, that page is out of sync with this file.
+
+  The site is now at 5 pages (index.html hub + 4 books). That's well past the
+  ~3-page threshold — worth moving to a static site generator (Eleventy or
+  similar) soon so this block lives in one real template instead of being
+  copy-pasted, and so nav/footer links don't have to be updated by hand across
+  every page.
+
+  ============================================================================
+  SEO / SOCIAL METADATA — PAGE-SPECIFIC, goes ABOVE this shared block
+  ============================================================================
+  Unlike everything below, description/OG/Twitter tags differ per page and are
+  NOT part of the copy-identically block. Each page's <head> should have this
+  pattern directly after <title>, before "SHARED HEAD START":
+
+    <meta name="description" content="[150-160 char plain-language summary]">
+    <meta property="og:title" content="[same text as <title>]">
+    <meta property="og:description" content="[same as meta description]">
+    <meta property="og:image" content="https://vaxzinate.example.com/assets/images/og-placeholder.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vaxzinate.example.com/[page path]">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="[same as og:title]">
+    <meta name="twitter:description" content="[same as og:description]">
+    <meta name="twitter:image" content="[same as og:image]">
+
+  TWO THINGS TO FIX BEFORE LAUNCH, flagged here so they aren't missed:
+
+  1. DOMAIN: every og:url / og:image / twitter:image and sitemap.xml/robots.txt
+     entry currently uses the placeholder domain "https://vaxzinate.example.com"
+     (the .example.com TLD is reserved by RFC 2606 specifically so placeholders
+     like this are obviously fake, not a real host). This repo has no confirmed
+     production domain anywhere (checked git remote, package.json — only a
+     GitHub source-repo URL, which isn't the live site). Find-and-replace this
+     placeholder across every page, sitemap.xml, and robots.txt once the real
+     domain is known.
+
+  2. IMAGES: /favicon.ico, /apple-touch-icon.png, and
+     assets/images/og-placeholder.png are all generated placeholders (brand
+     navy #020C28 background, brand cyan #4ADEDE "V" mark) — nobody supplied a
+     real logo file. Every page currently points its og:image/twitter:image at
+     the SAME shared og-placeholder.png; none have a page-specific image yet.
+     Swap in real artwork (and, ideally, unique per-page OG images) when ready.
+  ============================================================================
 -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="assets/css/main.css">
 <!-- Google tag (gtag.js) -->

@@ -1,0 +1,5 @@
+# Domain in the Sitemap line is a placeholder — see assets/head.html.
+User-agent: *
+Allow: /
+
+Sitemap: https://vaxzinate.example.com/sitemap.xml
