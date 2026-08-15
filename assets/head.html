@@ -1,0 +1,29 @@
+<!--
+  Canonical <head> partial for Vaxzinate.
+
+  There's no build/include step yet, so this file isn't pulled in automatically —
+  it's the source of truth to copy from. Every page's <head> should contain an
+  identical copy of the block below (between SHARED HEAD START/END), with only
+  the page's own <meta charset>/<viewport>/<title> above it.
+
+  Pages one level deep (e.g. books/vaccines/index.html, books/teeth/index.html,
+  books/sleep/index.html) use "../../assets/..." paths instead of "assets/...".
+
+  The site is now at 4 pages (index.html hub + 3 books). That's past the ~3-page
+  threshold — worth moving to a static site generator (Eleventy or similar) soon
+  so this block lives in one real template instead of being copy-pasted, and so
+  nav/footer links don't have to be updated by hand across every page.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E1GG89C00Z"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-E1GG89C00Z');
+</script>
