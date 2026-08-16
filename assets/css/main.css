@@ -17,6 +17,23 @@
          (3.3:1) than the original token was (4.3:1, itself already a fail). One
          gray can't satisfy both directions, so .footer-bottom uses this second,
          lighter value instead of --neutral-gray. See accessibility-audit-report.md.
+       - Glassmorphic .header / .back-to-top background, rgba(2,12,40,0.82)
+         (brand navy at 82% opacity + backdrop-filter blur): opacity math does
+         NOT preserve contrast by itself, so this was recomputed by blending
+         the 82%-navy over the lightest realistic page background it could
+         scroll over (#FFFFFF) to get the worst-case effective color the text
+         actually renders against — rgb(48,56,79) — then re-run through the
+         same relative-luminance formula as every other ratio here:
+           - nav-link / book-nav-link text (#E9ECEF): 9.9:1 (AAA)
+           - logo text / white icons (#FFFFFF): 11.7:1 (AAA)
+           - brand-cyan hover state (#4ADEDE): 7.1:1 (AAA) — the worst case
+             of the three, still well clear of the 4.5:1 AA floor
+         Against a solid-navy hero scrolled behind it instead (the other
+         realistic case), ratios only improve (16–19:1). Both elements fall
+         back to the solid, non-blurred --brand-navy background — same math
+         as the plain "Brand Deep Navy on White" entry above — for browsers
+         without backdrop-filter support, prefers-reduced-transparency, and
+         the site's own high-contrast theme.
        ========================================================================== */
     :root {
         --brand-primary: #36069A;
@@ -270,6 +287,42 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
+    /* Glassmorphic header: high-opacity navy (not a typical low-opacity
+       glass look) so the overlay's own opacity guarantees text contrast
+       regardless of what's scrolling behind it — see the contrast table in
+       the design-tokens comment at the top of this file. The plain
+       .header background above is the unconditional fallback for browsers
+       without backdrop-filter support; this only layers on top of it. */
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+        .header {
+            background: rgba(2, 12, 40, 0.82);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    }
+
+    /* Users who've asked their OS to reduce transparency effects fall back
+       to the same solid background as the no-backdrop-filter case. This
+       must come after the @supports block above to win when both could
+       otherwise apply. */
+    @media (prefers-reduced-transparency: reduce) {
+        .header {
+            background: var(--brand-navy);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+    }
+
+    /* The site's own high-contrast theme targets unambiguous, maximum
+       (AAA) contrast throughout — no translucency there either.
+       var(--brand-navy) already resolves to #000000 under this theme. */
+    [data-theme="high-contrast"] .header {
+        background: var(--brand-navy);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
     .navbar {
         display: flex;
         justify-content: space-between;
@@ -376,15 +429,18 @@
     /* ==========================================================================
        Back to Top (site-wide floating button — injected by main.js so
        every page gets it without per-page markup; see main.js)
-       Deliberately an opaque navy circle rather than .a11y-btn's translucent
-       fill: .a11y-btn only needs to read against the header's dark
+       Glassmorphic like .header (high-opacity navy + blur, not a typical
+       low-opacity glass look) rather than .a11y-btn's translucent fill:
+       .a11y-btn only needs to read against the header's own dark
        background, but this floats over whatever content is scrolled
        beneath it, including plain white sections, so it needs its own
-       guaranteed contrast. Same size/border/shape language as .a11y-btn
-       otherwise, so it still reads as the site's one icon-button pattern.
-       There's currently no other independently fixed-position element to
-       collide with at this corner — .header is the only other
-       position:fixed element, and it's pinned to the top.
+       guaranteed contrast — same navy/opacity math as .header, and the
+       same contrast table at the top of this file applies here too. Same
+       size/border/shape language as .a11y-btn otherwise, so it still
+       reads as the site's one icon-button pattern. There's currently no
+       other independently fixed-position element to collide with at this
+       corner — .header is the only other position:fixed element, and it's
+       pinned to the top.
        ========================================================================== */
     .back-to-top {
         position: fixed;
@@ -418,6 +474,41 @@
 
     .back-to-top:hover {
         background: #0B193D;
+    }
+
+    /* Same glass treatment and same three fallbacks as .header: solid
+       background above is unconditional; this layers translucency + blur
+       on top where supported, then two rules below undo it again for
+       prefers-reduced-transparency and the site's high-contrast theme. */
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+        .back-to-top {
+            background: rgba(2, 12, 40, 0.82);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .back-to-top:hover {
+            background: rgba(11, 25, 61, 0.88);
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        .back-to-top {
+            background: var(--brand-navy);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .back-to-top:hover {
+            background: #0B193D;
+        }
+    }
+
+    [data-theme="high-contrast"] .back-to-top {
+        background: var(--brand-navy);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
     }
 
     @media (max-width: 600px) {
