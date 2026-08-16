@@ -374,6 +374,169 @@
     }
 
     /* ==========================================================================
+       Books Dropdown (global nav — WAI-ARIA menu button pattern)
+       ========================================================================== */
+    .nav-item-dropdown {
+        position: relative;
+    }
+
+    .books-trigger {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        /* <button>'s padding counts toward layout, but the plain <a>
+           nav-links are inline elements whose padding paints outside the
+           line box without occupying flow space — so the anchors render
+           visibly higher than a same-padded button in the same flex row.
+           Nudge the button up by the same (em-relative, so it still holds
+           after the text-size toggle scales everything) amount to match. */
+        margin-top: -0.3em;
+    }
+
+    .books-trigger-icon {
+        font-size: 0.7em;
+        transition: transform 0.2s ease;
+    }
+
+    .books-trigger[aria-expanded="true"] .books-trigger-icon {
+        transform: rotate(180deg);
+    }
+
+    .books-dropdown {
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 260px;
+        list-style: none;
+        background: var(--neutral-white);
+        border-radius: var(--border-radius-md);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        padding: 0.5rem;
+        z-index: 10;
+    }
+
+    .books-dropdown-link {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 0.75rem;
+        border-radius: var(--border-radius-sm);
+        color: var(--neutral-dark);
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    .books-dropdown-link i {
+        width: 1.1em;
+        text-align: center;
+        color: var(--brand-pink-accessible);
+    }
+
+    .books-dropdown-link:hover,
+    .books-dropdown-link:focus {
+        background: var(--neutral-light);
+    }
+
+    .books-dropdown-link .threshold-badge {
+        margin-left: auto;
+    }
+
+    /* .books-dropdown's white background and .books-dropdown-link's text both
+       ride var(--neutral-white)/var(--neutral-dark) — the latter flips to
+       #FFFFFF under high-contrast, which would put white text on the
+       still-white dropdown panel. Pin the panel to black so the (now-white)
+       text and the yellow icon color stay readable against it. */
+    [data-theme="high-contrast"] .books-dropdown {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+
+    [data-theme="high-contrast"] .books-dropdown-link:hover,
+    [data-theme="high-contrast"] .books-dropdown-link:focus {
+        background: var(--brand-cyan);
+        color: #000000;
+    }
+
+    [data-theme="high-contrast"] .books-dropdown-link:hover i,
+    [data-theme="high-contrast"] .books-dropdown-link:focus i {
+        color: #000000;
+    }
+
+    /* ==========================================================================
+       Book-Level Nav (secondary nav, vaccines-book pages only)
+       Sits between the fixed global header and <main>. Since it's the first
+       in-flow element on these pages, it (not .hero-section) is responsible
+       for clearing the fixed header's height — see the adjacent-sibling rule
+       under Hero Section below.
+       ========================================================================== */
+    .book-nav {
+        background: #0B193D;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: clamp(5rem, 10vw, 6.5rem) 0 0.75rem;
+    }
+
+    .book-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        list-style: none;
+        gap: 0.5rem 1.75rem;
+    }
+
+    .book-nav-link {
+        display: inline-block;
+        color: #E9ECEF;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        padding: 0.4rem 0;
+    }
+
+    .book-nav-link:hover,
+    .book-nav-link:focus {
+        color: var(--brand-cyan);
+    }
+
+    /* ==========================================================================
+       Back Breadcrumb (leaves-the-page "back" link — every book sub-page)
+       Sits between the fixed header (or .book-nav, on vaccines-book pages)
+       and <main>. Like .book-nav, it's normal in-flow (not fixed), so by
+       default it carries the same header-clearing top padding .book-nav
+       uses; when .book-nav already did that job, its own padding shrinks
+       to just a thin gap.
+       ========================================================================== */
+    .back-breadcrumb {
+        background: #0B193D;
+        padding: clamp(5rem, 10vw, 6.5rem) 0 1rem;
+    }
+
+    .book-nav + .back-breadcrumb {
+        padding-top: 0.5rem;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #E9ECEF;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    /* ==========================================================================
        Hero Section
        ========================================================================== */
     .hero-section {
@@ -381,6 +544,15 @@
         color: var(--neutral-white);
         padding: clamp(8rem, 12vw, 11rem) 0 clamp(4rem, 8vw, 6rem);
         position: relative;
+    }
+
+    /* .back-breadcrumb (not .hero-section) clears the fixed header now, so
+       the hero's own top padding drops to a normal in-page gap. .hero-section
+       is nested inside <main>, which is what actually follows
+       .back-breadcrumb in the DOM — hence the descendant combinator instead
+       of a direct adjacent-sibling one. */
+    .back-breadcrumb + main .hero-section {
+        padding-top: clamp(2rem, 4vw, 3rem);
     }
 
     .hero-content {
@@ -1165,6 +1337,76 @@
     }
 
     /* ==========================================================================
+       Evidence-Based Learning: Z-Pattern Feature Rows
+       Deliberate, one-off departure from the .cards-grid/.card pattern used
+       everywhere else on the site — scoped to .feature-row so it can't leak
+       into other sections. Don't reuse this pattern elsewhere without a
+       fresh decision to do so.
+       ========================================================================== */
+    .feature-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8rem;
+        margin: 0 15%;
+    }
+
+    .feature-row {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+    }
+
+    .feature-row-reverse {
+        flex-direction: row-reverse;
+    }
+
+    .feature-icon {
+        flex-shrink: 0;
+        width: 140px;
+        height: 140px;
+        border-radius: var(--border-radius-lg);
+        background: rgba(184, 38, 110, 0.1);
+        color: var(--brand-pink-accessible);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+    }
+
+    .feature-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .feature-content h3 {
+        margin-bottom: 0.75rem;
+    }
+
+    .feature-content p {
+        color: var(--neutral-gray);
+        margin-bottom: 2rem;
+    }
+
+    [data-theme="high-contrast"] .feature-content p {
+        color: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+        .feature-row,
+        .feature-row-reverse {
+            flex-direction: column;
+            text-align: center;
+            gap: 1.5rem;
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            font-size: 2.5rem;
+        }
+    }
+
+    /* ==========================================================================
        Newsletter & Footer
        ========================================================================== */
     .newsletter-section {
@@ -1305,6 +1547,29 @@
             padding-top: 1.5rem;
             width: 100%;
             justify-content: center;
+        }
+
+        /* Books dropdown: within the off-canvas mobile panel there's no room
+           (or need) for a floating absolutely-positioned popover, so it drops
+           into normal flow as a full-width panel directly under the trigger. */
+        .nav-item-dropdown {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .books-dropdown {
+            position: static;
+            transform: none;
+            width: 100%;
+            max-width: 320px;
+            margin-top: 0.5rem;
+            box-shadow: none;
+        }
+
+        .book-nav-list {
+            gap: 0.5rem 1.25rem;
         }
     }
 

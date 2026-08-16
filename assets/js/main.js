@@ -53,7 +53,84 @@
             const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
             menuToggle.setAttribute('aria-expanded', !isExpanded);
             navMenu.classList.toggle('active');
+            closeBooksMenu(false);
         });
+
+        // ==========================================
+        // Books Dropdown (global nav — WAI-ARIA menu button pattern)
+        // Present on every page. Enter/Space/ArrowDown on the trigger opens
+        // the menu and focuses the first item (ArrowUp focuses the last);
+        // inside the menu, Up/Down move between items (wrapping), Home/End
+        // jump to the ends, Escape closes and returns focus to the trigger,
+        // and Tab lets focus continue naturally while closing the menu so it
+        // doesn't stay open over whatever's focused next.
+        // ==========================================
+        const booksMenuButton = document.getElementById('booksMenuButton');
+        const booksMenu = document.getElementById('books-menu');
+        const booksMenuItems = booksMenu ? Array.from(booksMenu.querySelectorAll('[role="menuitem"]')) : [];
+
+        function openBooksMenu(focusIndex) {
+            booksMenuButton.setAttribute('aria-expanded', 'true');
+            booksMenu.hidden = false;
+            if (typeof focusIndex === 'number') {
+                booksMenuItems[focusIndex].focus();
+            }
+        }
+
+        function closeBooksMenu(returnFocus) {
+            if (!booksMenuButton || booksMenuButton.getAttribute('aria-expanded') !== 'true') return;
+            booksMenuButton.setAttribute('aria-expanded', 'false');
+            booksMenu.hidden = true;
+            if (returnFocus) booksMenuButton.focus();
+        }
+
+        if (booksMenuButton && booksMenu) {
+            booksMenuButton.addEventListener('click', () => {
+                const isOpen = booksMenuButton.getAttribute('aria-expanded') === 'true';
+                isOpen ? closeBooksMenu(false) : openBooksMenu();
+            });
+
+            booksMenuButton.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                    e.preventDefault();
+                    openBooksMenu(0);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    openBooksMenu(booksMenuItems.length - 1);
+                } else if (e.key === 'Escape') {
+                    closeBooksMenu(false);
+                }
+            });
+
+            booksMenu.addEventListener('keydown', (e) => {
+                const currentIndex = booksMenuItems.indexOf(document.activeElement);
+
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    booksMenuItems[(currentIndex + 1) % booksMenuItems.length].focus();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    booksMenuItems[(currentIndex - 1 + booksMenuItems.length) % booksMenuItems.length].focus();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    booksMenuItems[0].focus();
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    booksMenuItems[booksMenuItems.length - 1].focus();
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeBooksMenu(true);
+                } else if (e.key === 'Tab') {
+                    closeBooksMenu(false);
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!booksMenuButton.contains(e.target) && !booksMenu.contains(e.target)) {
+                    closeBooksMenu(false);
+                }
+            });
+        }
 
         // ==========================================
         // Accessibility Toggles (Contrast & Text)
@@ -73,12 +150,16 @@
         });
 
         textSizeToggle.addEventListener('click', () => {
-            const isLarge = document.body.style.fontSize === '120%';
+            // Nearly every type size in main.css is set in rem, which is relative
+            // to the root (<html>) element's font-size, not body's — so this has
+            // to scale documentElement, not body, or the rem-based text (i.e.
+            // almost all of it) never actually changes size.
+            const isLarge = document.documentElement.style.fontSize === '120%';
             if (isLarge) {
-                document.body.style.fontSize = '100%';
+                document.documentElement.style.fontSize = '100%';
                 textSizeToggle.setAttribute('aria-pressed', 'false');
             } else {
-                document.body.style.fontSize = '120%';
+                document.documentElement.style.fontSize = '120%';
                 textSizeToggle.setAttribute('aria-pressed', 'true');
             }
         });
@@ -223,6 +304,54 @@
             searchInput.addEventListener('input', applyGlossaryFilters);
 
             applyGlossaryFilters();
+        }
+
+        // ==========================================
+        // Glossary Dynamic Back Link
+        // (only present on the glossary page)
+        // The glossary is linked from every page's nav, not just one book,
+        // so a single hardcoded "back" destination is wrong for most
+        // visitors. This sends people back to whichever page actually
+        // linked here, using document.referrer, and falls back to the
+        // default "Back to Vaxzinate" (hub) link already in the HTML when
+        // there's no usable referrer. glossary/index.html is always exactly
+        // one directory deep, so "../" + the referrer's path resolves
+        // correctly regardless of how deep that page is.
+        // To add a nicer label for a new book page, add one line below —
+        // anything not listed still gets a working link, just a generic
+        // label.
+        // ==========================================
+        const glossaryBackLink = document.getElementById('glossary-back-link');
+        if (glossaryBackLink) {
+            const knownPages = {
+                '/index.html': 'Vaxzinate',
+                '/books/vaccines/index.html': 'Vaccine Discoveries',
+                '/books/vaccines/types/index.html': 'Vaccine Types',
+                '/books/vaccines/how-it-works/index.html': 'How Vaccines Train Immunity',
+                '/books/vaccines/clinical-evidence/index.html': 'Clinical Evidence & Safety',
+                '/books/teeth/index.html': 'Healthy Teeth',
+                '/books/sleep/index.html': 'Healthy Sleep',
+                '/books/eating/index.html': 'Eating Well'
+            };
+
+            if (document.referrer) {
+                try {
+                    const referrerUrl = new URL(document.referrer);
+                    if (referrerUrl.origin === window.location.origin) {
+                        let path = referrerUrl.pathname;
+                        if (path.endsWith('/')) path += 'index.html';
+
+                        if (path !== window.location.pathname) {
+                            const relativeHref = '../' + path.replace(/^\//, '');
+                            const label = knownPages[path] || 'the Previous Page';
+                            glossaryBackLink.setAttribute('href', relativeHref);
+                            document.getElementById('glossary-back-label').textContent = label;
+                        }
+                    }
+                } catch (e) {
+                    // Malformed or unparseable referrer; keep the default hub link.
+                }
+            }
         }
 
         // ==========================================

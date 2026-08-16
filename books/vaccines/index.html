@@ -53,11 +53,18 @@
                 <div class="nav-menu" id="primary-navigation">
                     <ul class="nav-list">
                         <li><a href="../../index.html" class="nav-link">Home</a></li>
+                        <li><a href="../vaccines/index.html" class="nav-link">Vaccine Discoveries</a></li>
+                        <li class="nav-item-dropdown">
+                            <button type="button" class="nav-link books-trigger" id="booksMenuButton" aria-expanded="false" aria-haspopup="true" aria-controls="books-menu">
+                                Books <i class="fas fa-chevron-down books-trigger-icon" aria-hidden="true"></i>
+                            </button>
+                            <ul class="books-dropdown" id="books-menu" role="menu" aria-labelledby="booksMenuButton" hidden>
+                                <li role="none"><a role="menuitem" href="../teeth/index.html" class="books-dropdown-link"><i class="fas fa-tooth" aria-hidden="true"></i> Healthy Teeth <span class="threshold-badge threshold-soon">Coming Soon</span></a></li>
+                                <li role="none"><a role="menuitem" href="../sleep/index.html" class="books-dropdown-link"><i class="fas fa-moon" aria-hidden="true"></i> Healthy Sleep <span class="threshold-badge threshold-soon">Coming Soon</span></a></li>
+                                <li role="none"><a role="menuitem" href="../eating/index.html" class="books-dropdown-link"><i class="fas fa-lemon" aria-hidden="true"></i> Eating Well <span class="threshold-badge threshold-soon">Coming Soon</span></a></li>
+                            </ul>
+                        </li>
                         <li><a href="../../glossary/index.html" class="nav-link">Glossary</a></li>
-                        <li><a href="#learn" class="nav-link">Learn</a></li>
-                        <li><a href="#interactive" class="nav-link">Simulator</a></li>
-                        <li><a href="#resources" class="nav-link">Resources</a></li>
-                        <li><a href="#apps" class="nav-link">Apps</a></li>
                     </ul>
 
                     <div class="accessibility-controls" aria-label="Accessibility display settings">
@@ -77,13 +84,32 @@
         </div>
     </header>
 
+    <!-- Book-Level Nav (vaccines book only) -->
+    <nav class="book-nav" aria-label="Vaccine Discoveries navigation">
+        <div class="container">
+            <ul class="book-nav-list">
+                <li><a href="how-it-works/index.html" class="book-nav-link">How It Works</a></li>
+                <li><a href="types/index.html" class="book-nav-link">Vaccine Types</a></li>
+                <li><a href="clinical-evidence/index.html" class="book-nav-link">Clinical Evidence</a></li>
+                <li><a href="#interactive" class="book-nav-link">Simulator</a></li>
+                <li><a href="#fact-sheets" class="book-nav-link">Fact Sheets</a></li>
+                <li><a href="#faqs" class="book-nav-link">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="back-breadcrumb">
+        <div class="container">
+            <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Discoveries</a>
+        </div>
+    </div>
+
     <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         <section class="hero-section" aria-labelledby="hero-heading">
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
-                        <p><a href="../../index.html" class="btn btn-outline-white" style="margin-bottom: 1.5rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Discoveries</a></p>
                         <h1 id="hero-heading" class="hero-title">Understand. <span>Learn</span>. Protect.</h1>
                         <p class="hero-description">An accessible, evidence-based educational resource demystifying immunology and community protection through science.</p>
                         <div class="hero-buttons">
@@ -102,34 +128,44 @@
         </section>
 
         <!-- Featured Learning Modules -->
+        <!-- Z-pattern feature rows: a deliberate one-off departure from the
+             .cards-grid/.card pattern used elsewhere, chosen for this
+             content-dense section specifically. See .feature-row in
+             main.css — don't extend this pattern to other sections. -->
         <section id="learn" class="featured-section section-padding" aria-labelledby="learn-heading">
             <div class="container">
                 <div class="section-header">
                     <h2 id="learn-heading">Evidence-Based Learning</h2>
-                    <p>Bite-sized, clinically verified resources structured for quick cognitive processing and retention.</p>
+                    <p>Clear, story-driven explanations of the science behind vaccines.</p>
                 </div>
 
-                <div class="cards-grid">
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true"><i class="fas fa-microscope"></i></div>
-                        <h3>How Vaccines Train Immunity</h3>
-                        <p>Understand how vaccines present safe antigens to train your memory B-cells and T-cells without causing illness.</p>
-                        <a href="how-it-works/index.html" class="btn btn-secondary">Read Module <span class="sr-only">on How Vaccines Train Immunity</span></a>
-                    </article>
+                <div class="feature-rows">
+                    <div class="feature-row">
+                        <div class="feature-icon" aria-hidden="true"><i class="fas fa-microscope"></i></div>
+                        <div class="feature-content">
+                            <h3>How Vaccines Train Immunity</h3>
+                            <p>Understand how vaccines present safe antigens to train your memory B-cells and T-cells without causing illness.</p>
+                            <a href="how-it-works/index.html" class="btn btn-secondary">Read Module <span class="sr-only">on How Vaccines Train Immunity</span></a>
+                        </div>
+                    </div>
 
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true"><i class="fas fa-dna"></i></div>
-                        <h3>Vaccine Technologies</h3>
-                        <p>Explore the six main vaccine platforms — from live-attenuated to mRNA — in clear, practical terms.</p>
-                        <a href="types/index.html" class="btn btn-secondary">Explore Tech <span class="sr-only">on Vaccine Technologies</span></a>
-                    </article>
+                    <div class="feature-row feature-row-reverse">
+                        <div class="feature-icon" aria-hidden="true"><i class="fas fa-dna"></i></div>
+                        <div class="feature-content">
+                            <h3>Vaccine Technologies</h3>
+                            <p>Explore the six main vaccine platforms — from live-attenuated to mRNA — in clear, practical terms.</p>
+                            <a href="types/index.html" class="btn btn-secondary">Explore Tech <span class="sr-only">on Vaccine Technologies</span></a>
+                        </div>
+                    </div>
 
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
-                        <h3>Clinical Evidence & Safety</h3>
-                        <p>Examine phase-by-phase clinical trial oversight, safety surveillance networks, and real-world efficacy data.</p>
-                        <a href="clinical-evidence/index.html" class="btn btn-secondary">Review Data <span class="sr-only">on Clinical Evidence and Safety</span></a>
-                    </article>
+                    <div class="feature-row">
+                        <div class="feature-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                        <div class="feature-content">
+                            <h3>Clinical Evidence & Safety</h3>
+                            <p>Examine phase-by-phase clinical trial oversight, safety surveillance networks, and real-world efficacy data.</p>
+                            <a href="clinical-evidence/index.html" class="btn btn-secondary">Review Data <span class="sr-only">on Clinical Evidence and Safety</span></a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

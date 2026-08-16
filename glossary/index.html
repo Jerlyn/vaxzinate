@@ -53,11 +53,18 @@
                 <div class="nav-menu" id="primary-navigation">
                     <ul class="nav-list">
                         <li><a href="../index.html" class="nav-link">Home</a></li>
+                        <li><a href="../books/vaccines/index.html" class="nav-link">Vaccine Discoveries</a></li>
+                        <li class="nav-item-dropdown">
+                            <button type="button" class="nav-link books-trigger" id="booksMenuButton" aria-expanded="false" aria-haspopup="true" aria-controls="books-menu">
+                                Books <i class="fas fa-chevron-down books-trigger-icon" aria-hidden="true"></i>
+                            </button>
+                            <ul class="books-dropdown" id="books-menu" role="menu" aria-labelledby="booksMenuButton" hidden>
+                                <li role="none"><a role="menuitem" href="../books/teeth/index.html" class="books-dropdown-link"><i class="fas fa-tooth" aria-hidden="true"></i> Healthy Teeth <span class="threshold-badge threshold-soon">Coming Soon</span></a></li>
+                                <li role="none"><a role="menuitem" href="../books/sleep/index.html" class="books-dropdown-link"><i class="fas fa-moon" aria-hidden="true"></i> Healthy Sleep <span class="threshold-badge threshold-soon">Coming Soon</span></a></li>
+                                <li role="none"><a role="menuitem" href="../books/eating/index.html" class="books-dropdown-link"><i class="fas fa-lemon" aria-hidden="true"></i> Eating Well <span class="threshold-badge threshold-soon">Coming Soon</span></a></li>
+                            </ul>
+                        </li>
                         <li><a href="index.html" class="nav-link">Glossary</a></li>
-                        <li><a href="../books/vaccines/index.html#learn" class="nav-link">Learn</a></li>
-                        <li><a href="../books/vaccines/index.html#interactive" class="nav-link">Simulator</a></li>
-                        <li><a href="../books/vaccines/index.html#resources" class="nav-link">Resources</a></li>
-                        <li><a href="../books/vaccines/index.html#apps" class="nav-link">Apps</a></li>
                     </ul>
 
                     <div class="accessibility-controls" aria-label="Accessibility display settings">
@@ -77,12 +84,17 @@
         </div>
     </header>
 
+    <div class="back-breadcrumb">
+        <div class="container">
+            <a href="../index.html" class="back-link" id="glossary-back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to <span id="glossary-back-label">Vaxzinate</span></a>
+        </div>
+    </div>
+
     <main id="main-content" tabindex="-1">
         <!-- Hero -->
         <section class="hero-section" aria-labelledby="glossary-heading">
             <div class="container">
                 <div class="hero-text">
-                    <p><a href="../index.html" class="btn btn-outline-white" style="margin-bottom: 1.5rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Vaxzinate</a></p>
                     <h1 id="glossary-heading" class="hero-title">Discoveries <span>Glossary</span></h1>
                     <p class="hero-description">Every book in the series leans on a handful of real terms — from herd immunity to REM sleep. Here they are, explained in plain language, one at a time.</p>
                 </div>
