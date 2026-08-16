@@ -175,6 +175,40 @@
         });
 
         // ==========================================
+        // Back to Top
+        // (site-wide — the button is injected here, not hand-copied into
+        // every page's HTML, so it shows up consistently everywhere main.js
+        // is loaded without needing to be added page by page)
+        // ==========================================
+        const backToTopBtn = document.createElement('button');
+        backToTopBtn.type = 'button';
+        backToTopBtn.className = 'back-to-top';
+        backToTopBtn.setAttribute('aria-label', 'Back to top');
+        backToTopBtn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+        document.body.appendChild(backToTopBtn);
+
+        function updateBackToTopVisibility() {
+            backToTopBtn.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+        }
+
+        window.addEventListener('scroll', updateBackToTopVisibility);
+        updateBackToTopVisibility();
+
+        backToTopBtn.addEventListener('click', () => {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+
+        // Buttons already activate on Enter/Space natively; this handler
+        // makes that explicit rather than relying on implicit UA behavior.
+        backToTopBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                backToTopBtn.click();
+            }
+        });
+
+        // ==========================================
         // Notify Me Signup (Formspree)
         // (only present on the hub page)
         // ==========================================

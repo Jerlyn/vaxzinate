@@ -374,6 +374,60 @@
     }
 
     /* ==========================================================================
+       Back to Top (site-wide floating button — injected by main.js so
+       every page gets it without per-page markup; see main.js)
+       Deliberately an opaque navy circle rather than .a11y-btn's translucent
+       fill: .a11y-btn only needs to read against the header's dark
+       background, but this floats over whatever content is scrolled
+       beneath it, including plain white sections, so it needs its own
+       guaranteed contrast. Same size/border/shape language as .a11y-btn
+       otherwise, so it still reads as the site's one icon-button pattern.
+       There's currently no other independently fixed-position element to
+       collide with at this corner — .header is the only other
+       position:fixed element, and it's pinned to the top.
+       ========================================================================== */
+    .back-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--brand-navy);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--neutral-white);
+        cursor: pointer;
+        font-size: 1.1rem;
+        z-index: 900;
+        opacity: 0;
+        visibility: hidden;
+        /* Fading via opacity + visibility (not display) means the button is
+           un-clickable and removed from the tab order while hidden — no
+           extra JS bookkeeping needed. Reduced-motion users already get
+           near-instant transitions from the global rule above. */
+        transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.2s ease;
+    }
+
+    .back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .back-to-top:hover {
+        background: #0B193D;
+    }
+
+    @media (max-width: 600px) {
+        .back-to-top {
+            bottom: 1.25rem;
+            right: 1.25rem;
+        }
+    }
+
+    /* ==========================================================================
        Books Dropdown (global nav — WAI-ARIA menu button pattern)
        ========================================================================== */
     .nav-item-dropdown {
