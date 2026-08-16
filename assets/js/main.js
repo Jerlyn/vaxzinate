@@ -171,6 +171,61 @@
         });
 
         // ==========================================
+        // Glossary Filter & Search
+        // (only present on the glossary page; search and filter combine —
+        // search runs within whichever book filter is currently active)
+        // ==========================================
+        const glossaryList = document.getElementById('glossaryList');
+        if (glossaryList) {
+            const filterPills = document.querySelectorAll('.filter-pill');
+            const searchInput = document.getElementById('glossary-search-input');
+            const entries = glossaryList.querySelectorAll('.glossary-entry');
+            const noResults = document.getElementById('glossaryNoResults');
+            let activeFilter = 'all';
+
+            function applyGlossaryFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                entries.forEach((entry) => {
+                    const books = entry.dataset.books.split(' ');
+                    const matchesFilter = activeFilter === 'all' || books.includes(activeFilter);
+                    const termText = entry.querySelector('.glossary-term').textContent.toLowerCase();
+                    const matchesSearch = query === '' || termText.includes(query);
+                    const visible = matchesFilter && matchesSearch;
+
+                    entry.hidden = !visible;
+                    if (visible) visibleCount++;
+                });
+
+                noResults.hidden = visibleCount > 0;
+            }
+
+            filterPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    activeFilter = pill.dataset.filter;
+                    filterPills.forEach((p) => {
+                        p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+                    });
+                    applyGlossaryFilters();
+                });
+
+                // Buttons already activate on Enter/Space natively; this handler
+                // makes that explicit rather than relying on implicit UA behavior.
+                pill.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                        e.preventDefault();
+                        pill.click();
+                    }
+                });
+            });
+
+            searchInput.addEventListener('input', applyGlossaryFilters);
+
+            applyGlossaryFilters();
+        }
+
+        // ==========================================
         // Interactive Immunity Simulator Physics Engine
         // (only present on pages that include the simulator markup)
         // ==========================================

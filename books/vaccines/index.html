@@ -53,6 +53,7 @@
                 <div class="nav-menu" id="primary-navigation">
                     <ul class="nav-list">
                         <li><a href="../../index.html" class="nav-link">Home</a></li>
+                        <li><a href="../../glossary/index.html" class="nav-link">Glossary</a></li>
                         <li><a href="#learn" class="nav-link">Learn</a></li>
                         <li><a href="#interactive" class="nav-link">Simulator</a></li>
                         <li><a href="#resources" class="nav-link">Resources</a></li>
@@ -113,21 +114,21 @@
                         <div class="card-icon" aria-hidden="true"><i class="fas fa-microscope"></i></div>
                         <h3>How Vaccines Train Immunity</h3>
                         <p>Understand how vaccines present safe antigens to train your memory B-cells and T-cells without causing illness.</p>
-                        <a href="#" class="btn btn-secondary">Read Module <span class="sr-only">on How Vaccines Train Immunity</span></a>
+                        <a href="how-it-works/index.html" class="btn btn-secondary">Read Module <span class="sr-only">on How Vaccines Train Immunity</span></a>
                     </article>
 
                     <article class="card">
                         <div class="card-icon" aria-hidden="true"><i class="fas fa-dna"></i></div>
                         <h3>Vaccine Technologies</h3>
-                        <p>Explore mRNA platforms, viral vector designs, and protein subunit architectures in clear, practical terms.</p>
-                        <a href="#" class="btn btn-secondary">Explore Tech <span class="sr-only">on Vaccine Technologies</span></a>
+                        <p>Explore the six main vaccine platforms — from live-attenuated to mRNA — in clear, practical terms.</p>
+                        <a href="types/index.html" class="btn btn-secondary">Explore Tech <span class="sr-only">on Vaccine Technologies</span></a>
                     </article>
 
                     <article class="card">
                         <div class="card-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
                         <h3>Clinical Evidence & Safety</h3>
                         <p>Examine phase-by-phase clinical trial oversight, safety surveillance networks, and real-world efficacy data.</p>
-                        <a href="#" class="btn btn-secondary">Review Data <span class="sr-only">on Clinical Evidence and Safety</span></a>
+                        <a href="clinical-evidence/index.html" class="btn btn-secondary">Review Data <span class="sr-only">on Clinical Evidence and Safety</span></a>
                     </article>
                 </div>
             </div>
@@ -197,7 +198,7 @@
 
                                 <div class="control-group">
                                     <div class="label-row">
-                                        <label for="transmissionRate">Transmission Risk (R₀)</label>
+                                        <label for="transmissionRate">Transmission Risk (R<sub>0</sub>)</label>
                                         <span id="transRateDisplay">80%</span>
                                     </div>
                                     <input type="range" id="transmissionRate" class="range-slider" min="20" max="100" value="80" step="5">
@@ -235,19 +236,24 @@
                     </div>
 
                     <!-- Panel 2: Advanced Theoretical View -->
+                    <!-- CONTENT PENDING EXPERT REVIEW: mechanism, platform, and clinical trial claims need immunologist/pediatrician fact-check before launch, per production plan -->
                     <div id="panel-advanced" role="tabpanel" tabindex="0" aria-labelledby="tab-advanced" class="tab-panel" hidden>
                         <div class="tab-panel-grid">
                             <div>
-                                <h3>Reproduction Number (R₀) & Critical Thresholds</h3>
-                                <p>The critical vaccination threshold ($I_c$) is determined mathematically by pathogen infectivity ($R_0$). When herd immunity is surpassed, disease transmission exponentially decays.</p>
+                                <h3>Reproduction Number (R<sub>0</sub>) & Critical Thresholds</h3>
+                                <p>R<sub>0</sub> ("R-naught") is just a count: how many people, on average, one infected person tends to pass a disease to, if nobody around them has any protection yet. A disease with an R<sub>0</sub> of 2 tends to double with each round of spread; a disease with an R<sub>0</sub> of 15 spreads far faster.</p>
+                                <p>The critical vaccination threshold is the share of a community that needs to be protected before an outbreak stops finding new people to infect and starts fizzling out on its own, instead of growing. Cross that threshold, and the same disease that was spreading exponentially runs out of room to spread at all.</p>
+                                <p>The Live Outbreak Simulator tab shows this directly. Drag the Vaccine Coverage slider past the threshold shown in that tab's Community Status badge, and watch the outbreak change character — from something that keeps finding new susceptible people to something that runs out of room and dies out.</p>
                                 <a href="#learn" class="btn btn-secondary">Read Epidemiological Methods</a>
                             </div>
                             <div class="panel-preview">
                                 <i class="fas fa-chart-line" aria-hidden="true"></i>
-                                <p><strong>Equation:</strong> $I_c = 1 - (1 / R_0)$</p>
+                                <p><strong>The exact formula, for readers who want it:</strong></p>
+                                <p>I<sub>c</sub> = 1 − (1 / R<sub>0</sub>)</p>
                             </div>
                         </div>
                     </div>
+                    <!-- END: CONTENT PENDING EXPERT REVIEW -->
                 </div>
             </div>
         </section>
@@ -265,28 +271,42 @@
                         <div class="resource-icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></div>
                         <h3 class="resource-title">Printable Fact Sheets</h3>
                         <p class="resource-text">Evidence syntheses on schedule timelines, safety trials, and disease prevention profiles.</p>
-                        <a href="#" class="btn btn-secondary">Download PDF</a>
-                    </article>
-
-                    <article class="resource-card">
-                        <div class="resource-icon" aria-hidden="true"><i class="fas fa-video"></i></div>
-                        <h3 class="resource-title">Video Lectures</h3>
-                        <p class="resource-text">Peer-reviewed animated explainers walking through molecular immune memory.</p>
-                        <a href="#" class="btn btn-secondary">Watch Video</a>
+                        <a href="#fact-sheets" class="btn btn-secondary">View Fact Sheets</a>
                     </article>
 
                     <article class="resource-card">
                         <div class="resource-icon" aria-hidden="true"><i class="fas fa-book-medical"></i></div>
                         <h3 class="resource-title">Glossary of Terms</h3>
-                        <p class="resource-text">Direct definitions for antibodies, adjuvants, titers, and cellular pathways.</p>
-                        <a href="#" class="btn btn-secondary">View Glossary</a>
+                        <p class="resource-text">Plain-language definitions for herd immunity, the immune system, and other terms from across the series.</p>
+                        <a href="../../glossary/index.html" class="btn btn-secondary">View Glossary</a>
                     </article>
 
                     <article class="resource-card">
                         <div class="resource-icon" aria-hidden="true"><i class="fas fa-circle-question"></i></div>
                         <h3 class="resource-title">Common FAQs</h3>
                         <p class="resource-text">Direct answers addressing safety monitoring, booster timings, and natural immunity.</p>
-                        <a href="#" class="btn btn-secondary">Read FAQs</a>
+                        <a href="#faqs" class="btn btn-secondary">Read FAQs</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Printable Fact Sheets: card grid, one entry per fact sheet. Add more
+             <article class="card fact-sheet-card"> blocks the same way as new
+             fact sheets are produced — no restructuring needed. -->
+        <section id="fact-sheets" class="featured-section section-padding" aria-labelledby="fact-sheets-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="fact-sheets-heading">Printable Fact Sheets</h2>
+                    <p>Downloadable references you can print or share, one topic at a time.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="card fact-sheet-card">
+                        <img src="../../assets/img/factsheet-thumbnail.png" alt="Thumbnail preview of the How Vaccines Train Immunity fact sheet" class="fact-sheet-thumbnail">
+                        <h3>How Vaccines Train Immunity</h3>
+                        <p>A plain-language guide to what happens after a vaccine enters the body.</p>
+                        <a href="../../assets/downloads/how-vaccines-train-immunity.pdf" class="btn btn-secondary" download>Download PDF</a>
                     </article>
                 </div>
             </div>
@@ -321,6 +341,58 @@
                     <div class="apps-mockup" aria-hidden="true">
                         <div class="mockup-phone">Track</div>
                         <div class="mockup-phone">Learn</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENT PENDING EXPERT REVIEW: safety, booster timing, and natural immunity claims need immunologist/pediatrician fact-check before launch, per production plan -->
+        <section id="faqs" class="featured-section section-padding" aria-labelledby="faqs-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="faqs-heading">Common FAQs</h2>
+                    <p>Direct answers addressing safety monitoring, booster timings, and natural immunity.</p>
+                </div>
+
+                <div class="disclaimer-banner">
+                    <p>This content is provided for educational purposes to accompany the Vaccine Discoveries coloring book series. It is not medical advice. For guidance on vaccines and your health, consult a licensed healthcare provider. Learn more from the <a href="https://www.cdc.gov/vaccines" target="_blank" rel="noopener noreferrer">CDC</a>, the <a href="https://www.who.int/health-topics/vaccines-and-immunization" target="_blank" rel="noopener noreferrer">World Health Organization</a>, and the <a href="https://www.aap.org/en/patient-care/immunizations" target="_blank" rel="noopener noreferrer">American Academy of Pediatrics</a>.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-question" aria-expanded="false" aria-controls="vaccine-faq-answer-1" id="vaccine-faq-question-1">
+                                <span>How is vaccine safety monitored after a vaccine is approved?</span>
+                                <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="vaccine-faq-answer-1" role="region" aria-labelledby="vaccine-faq-question-1" hidden>
+                            <p>Scientists don't stop watching once a vaccine is approved. Ongoing monitoring systems track real-world data from millions of people who receive vaccines every year, looking for patterns that wouldn't show up in smaller pre-approval studies. This is one of the reasons vaccine science keeps changing: new observations keep coming in long after a vaccine reaches the public.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-question" aria-expanded="false" aria-controls="vaccine-faq-answer-2" id="vaccine-faq-question-2">
+                                <span>Why do some vaccines need more than one dose, or a booster?</span>
+                                <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="vaccine-faq-answer-2" role="region" aria-labelledby="vaccine-faq-question-2" hidden>
+                            <p>Immune memory doesn't work the same way for every disease. For some vaccines, one dose gives lasting protection; for others, immune memory fades faster, or the first dose only partially "teaches" the immune system what to look for. Multiple doses or boosters exist because scientists observed that immune response directly, not as a default assumption.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>
+                            <button type="button" class="faq-question" aria-expanded="false" aria-controls="vaccine-faq-answer-3" id="vaccine-faq-question-3">
+                                <span>What's the difference between immunity from infection and immunity from a vaccine?</span>
+                                <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="vaccine-faq-answer-3" role="region" aria-labelledby="vaccine-faq-question-3" hidden>
+                            <p>Both train the immune system to recognize a threat, but scientists have observed differences in how strong, how long-lasting, and how consistent that protection is depending on the disease and the person. Neither is automatically "better" across the board; researchers study both to understand each disease's specific pattern.</p>
+                        </div>
                     </div>
                 </div>
             </div>

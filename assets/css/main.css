@@ -1032,6 +1032,139 @@
     }
 
     /* ==========================================================================
+       Glossary
+       ========================================================================== */
+    .glossary-controls {
+        max-width: 800px;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .glossary-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .filter-pill {
+        border: none;
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+        background: var(--brand-cyan);
+        color: var(--brand-navy);
+    }
+
+    [data-theme="high-contrast"] .filter-pill[aria-pressed="true"] {
+        background: #00FFFF;
+        color: #000000;
+    }
+
+    .glossary-no-results {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        color: var(--neutral-gray);
+        padding: 2rem 0;
+    }
+
+    [data-theme="high-contrast"] .glossary-no-results {
+        color: #FFFFFF;
+    }
+
+    .glossary-list {
+        max-width: 800px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .glossary-entry {
+        background: var(--neutral-white);
+        border: 1px solid var(--neutral-mid-light);
+        border-radius: var(--border-radius-md);
+        padding: 1.5rem 2rem;
+    }
+
+    [data-theme="high-contrast"] .glossary-entry {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+
+    .glossary-term {
+        margin-bottom: 0.5rem;
+    }
+
+    .glossary-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    /* ==========================================================================
+       Disclaimer Banner
+       ========================================================================== */
+    .disclaimer-banner {
+        max-width: 760px;
+        margin: 0 auto 2rem;
+        background: var(--neutral-mid-light);
+        border-left: 4px solid var(--neutral-gray);
+        border-radius: var(--border-radius-sm);
+        padding: 1.25rem 1.5rem;
+    }
+
+    .disclaimer-banner p {
+        margin-bottom: 0;
+        color: var(--neutral-dark);
+    }
+
+    .disclaimer-banner a {
+        color: var(--brand-pink-accessible);
+        text-decoration: underline;
+    }
+
+    .disclaimer-banner a:hover,
+    .disclaimer-banner a:focus {
+        color: #9C1D5B;
+    }
+
+    /* --neutral-mid-light and --neutral-dark both resolve to white under
+       high-contrast (see token overrides above), which would make this
+       banner's text invisible on its own background without this override. */
+    [data-theme="high-contrast"] .disclaimer-banner {
+        background: #000000;
+        border-left: 4px solid #FFFFFF;
+    }
+
+    [data-theme="high-contrast"] .disclaimer-banner p {
+        color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       Fact Sheet Cards
+       ========================================================================== */
+    .fact-sheet-card {
+        position: relative;
+    }
+
+    .fact-sheet-thumbnail {
+        display: block;
+        width: calc(100% + 4rem);
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top;
+        margin: -2rem -2rem 1.5rem -2rem;
+        border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+        border-bottom: 1px solid var(--neutral-mid-light);
+    }
+
+    /* ==========================================================================
        Newsletter & Footer
        ========================================================================== */
     .newsletter-section {
